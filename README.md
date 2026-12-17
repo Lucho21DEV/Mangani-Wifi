@@ -47,4 +47,4 @@ Les lignes du type `$(...)` sont des variables remplacées par le routeur : elle
 La maquette et une partie du code ont été réalisées avec l'aide de l'IA (Claude). J'ai relu et testé le code, et je peux expliquer son fonctionnement.
 
 ## Auteur
-Ton nom : [lien vers ton profil GitHub]
+[Lucho21DEV] : (https://github.com/Lucho21DEV)
