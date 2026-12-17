@@ -1,0 +1,11 @@
+# Sauvegardes et exports du routeur : ils contiennent des mots de passe, ne jamais les publier
+*.backup
+*.rif
+*.rsc
+*.log
+
+# Fichiers de l'éditeur et du système
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

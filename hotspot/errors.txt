@@ -1,0 +1,19 @@
+# Messages d'erreur affichés au client (traduits en français).
+# Ne jamais modifier les noms à gauche du signe "=" ni les variables $(...).
+
+internal-error = erreur interne ($(error-orig))
+config-error = erreur de configuration ($(error-orig))
+not-logged-in = vous n'êtes pas connecté (ip $(ip))
+ippool-empty = impossible d'attribuer une adresse IP : plus aucune adresse libre
+shutting-down = le service hotspot est en cours d'arrêt
+user-session-limit = le code $(username) est déjà utilisé sur un autre appareil
+license-session-limit = limite de sessions atteinte ($(error-orig))
+wrong-mac-username = identifiant invalide ($(username)) : cette adresse MAC n'est pas la vôtre
+chap-missing = le navigateur n'a pas envoyé la réponse au défi (réessayez, activez JavaScript)
+invalid-username = identifiant ou mot de passe incorrect
+invalid-mac = le code $(username) ne peut pas être utilisé depuis cet appareil
+uptime-limit = le code $(username) a atteint sa durée maximale
+traffic-limit = le code $(username) a atteint sa limite de données
+radius-timeout = le serveur RADIUS ne répond pas
+auth-in-progress = connexion déjà en cours, réessayez dans un instant
+radius-reply = $(error-orig)

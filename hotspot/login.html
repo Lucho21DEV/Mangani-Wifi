@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion au réseau MANGANI WIFI-ZONE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. EN-TÊTE -->
+    <header class="hero">
+        <p class="brand">
+            <svg class="wifi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path class="w3" d="M9 16a5 5 0 0 1 6 0"/>
+                <path class="w2" d="M5.5 12.5a10 10 0 0 1 13 0"/>
+                <path class="w1" d="M2 9a15 15 0 0 1 20 0"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor"/>
+            </svg>
+            Mangani WiFi-Zone
+        </p>
+        <h1>Bienvenue</h1>
+        <p class="hero-text">Connectez-vous pour naviguer.</p>
+    </header>
+
+    <main>
+
+        <!-- 2. CARTE DE CONNEXION -->
+        <section class="card">
+
+            <!-- NE PAS MODIFIER : début -->
+            $(if error)
+            <div class="error-msg">⚠ $(error)</div>
+            $(endif)
+
+            <form name="login" action="$(link-login-only)" method="post" onSubmit="return doLogin()">
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+
+                <div class="input-group">
+                    <label for="username">Utilisateur</label>
+                    <input id="username" name="username" type="text" placeholder="Votre identifiant" autocomplete="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                </div>
+                <button type="submit">SE CONNECTER</button>
+            </form>
+            <!-- NE PAS MODIFIER : fin -->
+
+        </section>
+
+        <!-- 3. FORFAITS (data-slot = la place de la tuile : 0 haut-gauche, 1 haut-droite, 2 bas-droite, 3 bas-gauche) -->
+        <section class="plans">
+            <h2>Nos forfaits</h2>
+            <ul class="plans-grid">
+                <li data-slot="0">
+                    <button type="button" class="plan">
+                        <span class="plan-duration">3 heures</span>
+                        <span class="plan-price">100 <small>FCFA</small></span>
+                        <span class="plan-validity">valable 1 jour</span>
+                    </button>
+                </li>
+                <li data-slot="1">
+                    <button type="button" class="plan">
+                        <span class="plan-duration">1 jour</span>
+                        <span class="plan-price">200 <small>FCFA</small></span>
+                        <span class="plan-validity">valable 2 jours</span>
+                    </button>
+                </li>
+                <li data-slot="2">
+                    <button type="button" class="plan">
+                        <span class="plan-duration">1 mois</span>
+                        <span class="plan-price">1&nbsp;400 <small>FCFA</small></span>
+                        <span class="plan-validity">valable 30 jours</span>
+                    </button>
+                </li>
+                <li data-slot="3">
+                    <button type="button" class="plan">
+                        <span class="plan-duration">7 jours</span>
+                        <span class="plan-price">500 <small>FCFA</small></span>
+                        <span class="plan-validity">valable 7 jours</span>
+                    </button>
+                </li>
+            </ul>
+            <p class="plan-msg" id="plan-msg" hidden></p>
+        </section>
+
+    </main>
+
+    <!-- 4. PIED DE PAGE -->
+    <footer>
+        <p>Un problème de connexion ? Demandez un nouveau code au comptoir.</p>
+    </footer>
+
+    <!-- NE PAS MODIFIER : début -->
+    <script src="md5.js"></script>
+    <script>
+        function doLogin() {
+            var password = document.login.password.value;
+            document.login.password.value = hexMD5('$(chap-id)' + password + '$(chap-challenge)');
+            return true;
+        }
+    </script>
+    <!-- NE PAS MODIFIER : fin -->
+
+    <!-- Rotation et sélection des tuiles.
+         Attention : ne jamais écrire "$" suivi de "(" dans ce script, le routeur le remplacerait. -->
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.plans-grid li');
+            var grid = document.querySelector('.plans-grid');
+            var msg = document.getElementById('plan-msg');
+            var paused = false;
+            var chosen = null;
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Chaque tuile passe à la place suivante, dans le sens des aiguilles d'une montre
+            function rotate() {
+                for (var i = 0; i < items.length; i++) {
+                    var next = (parseInt(items[i].getAttribute('data-slot'), 10) + 1) % 4;
+                    items[i].setAttribute('data-slot', next);
+                }
+            }
+
+            if (!reduce) {
+                setInterval(function () {
+                    if (!paused && !chosen) { rotate(); }
+                }, 3500);
+            }
+
+            // La rotation s'arrête quand on touche ou survole les tuiles
+            grid.addEventListener('mouseenter', function () { paused = true; });
+            grid.addEventListener('mouseleave', function () { paused = false; });
+            grid.addEventListener('focusin', function () { paused = true; });
+            grid.addEventListener('focusout', function () { paused = false; });
+
+            // Un clic sélectionne un forfait, un deuxième clic le désélectionne
+            grid.addEventListener('click', function (e) {
+                var btn = e.target.closest('.plan');
+                if (!btn) { return; }
+                if (chosen) { chosen.classList.remove('on'); }
+                if (chosen === btn) {
+                    chosen = null;
+                    msg.hidden = true;
+                    return;
+                }
+                chosen = btn;
+                btn.classList.add('on');
+                msg.textContent = 'Vous avez choisi : ' +
+                    btn.querySelector('.plan-duration').textContent + ' · ' +
+                    btn.querySelector('.plan-price').textContent +
+                    '. Payez au comptoir pour recevoir votre code.';
+                msg.hidden = false;
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>MANGANI WIFI-ZONE - État de la connexion</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        $(if advert-pending == 'yes')
+        var popup = '';
+        function focusAdvert() {
+            if (window.focus) popup.focus();
+        }
+        function openAdvert() {
+            popup = open('$(link-advert)', 'hotspot_advert', '');
+            setTimeout("focusAdvert()", 1000);
+        }
+        $(endif)
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+    <header class="hero">
+        <p class="brand">
+            <svg class="wifi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path class="w3" d="M9 16a5 5 0 0 1 6 0"/>
+                <path class="w2" d="M5.5 12.5a10 10 0 0 1 13 0"/>
+                <path class="w1" d="M2 9a15 15 0 0 1 20 0"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor"/>
+            </svg>
+            Mangani WiFi-Zone
+        </p>
+        <h1>$(if login-by == 'trial')Bonjour, utilisateur d'essai !$(elif login-by != 'mac')Bonjour, $(username) !$(else)Vous êtes connecté$(endif)</h1>
+    </header>
+    <main>
+        <section class="card">
+            <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+                <table class="info-table">
+                    <tr><td>Adresse IP</td><td>$(ip)</td></tr>
+                    <tr><td>Envoyé / reçu</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+                    $(if session-time-left)
+                    <tr><td>Connecté / restant</td><td>$(uptime) / $(session-time-left)</td></tr>
+                    $(else)
+                    <tr><td>Connecté depuis</td><td>$(uptime)</td></tr>
+                    $(endif)
+                    $(if blocked == 'yes')
+                    <tr><td>État</td><td><a href="$(link-advert)" target="hotspot_advert">Publicité requise</a></td></tr>
+                    $(elif refresh-timeout)
+                    <tr><td>Actualisation</td><td>$(refresh-timeout)</td></tr>
+                    $(endif)
+                </table>
+                $(if login-by-mac != 'yes')
+                <button type="submit" class="btn">SE DÉCONNECTER</button>
+                $(endif)
+            </form>
+        </section>
+    </main>
+</body>
+</html>

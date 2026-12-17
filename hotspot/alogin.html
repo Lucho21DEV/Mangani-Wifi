@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="refresh" content="2; url=$(link-redirect)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>MANGANI WIFI-ZONE - Redirection</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function startClock() {
+            $(if popup == 'true')
+            open('$(link-status)', 'hotspot_status', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=290,height=200');
+            $(endif)
+            location.href = unescape('$(link-redirect-esc)');
+        }
+    </script>
+</head>
+<body onLoad="startClock()">
+    <header class="hero">
+        <p class="brand">
+            <svg class="wifi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path class="w3" d="M9 16a5 5 0 0 1 6 0"/>
+                <path class="w2" d="M5.5 12.5a10 10 0 0 1 13 0"/>
+                <path class="w1" d="M2 9a15 15 0 0 1 20 0"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor"/>
+            </svg>
+            Mangani WiFi-Zone
+        </p>
+        <h1>Vous êtes connecté</h1>
+    </header>
+    <main>
+        <section class="card">
+            <p class="card-text">Si rien ne se passe, cliquez <a href="$(link-redirect)">ici</a>.</p>
+        </section>
+    </main>
+</body>
+</html>
