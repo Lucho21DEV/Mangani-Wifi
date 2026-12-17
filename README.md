@@ -41,10 +41,10 @@ Les lignes du type `$(...)` sont des variables remplacées par le routeur : elle
 3. Tester avec un téléphone : mauvais code, puis bon code.
 
 ## Ce que j'ai appris
-À compléter avec tes propres mots (par exemple : séparer HTML et CSS, les variables CSS, ce qu'est un portail captif, comment le routeur remplace les `$(...)`).
+J'ai su séparer HTML et CSS, les variables CSS, j'ai compris le concept d'un portail captif, comment le routeur remplace les `$(...)`).
 
 ## Transparence
 La maquette et une partie du code ont été réalisées avec l'aide de l'IA (Claude). J'ai relu et testé le code, et je peux expliquer son fonctionnement.
 
 ## Auteur
-[Lucho21DEV] : (https://github.com/Lucho21DEV)
+[Lucho21DEV] (https://github.com/Lucho21DEV)
